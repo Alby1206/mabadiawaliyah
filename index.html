@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eksplorasi Interaktif: Mujmal & Bayan</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        kopi: {
+                            50: '#fdf8f5',
+                            100: '#f8efe6',
+                            200: '#eeddcb',
+                            300: '#e1c3a8',
+                            400: '#d0a27d',
+                            500: '#c2855a',
+                            600: '#b46d4a',
+                            700: '#96563e',
+                            800: '#7a4735',
+                            900: '#633b2e',
+                        },
+                        sage: {
+                            50: '#f4f7f4',
+                            100: '#e4ebe4',
+                            200: '#cbd9cb',
+                            300: '#a3bfa3',
+                            400: '#769e76',
+                            500: '#558255',
+                            600: '#406840',
+                            700: '#355335',
+                            800: '#2d432d',
+                            900: '#253825',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #fdf8f5;
+            color: #253825;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 250px;
+            max-height: 300px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        .tab-active {
+            background-color: #558255;
+            color: white;
+            border-color: #558255;
+        }
+
+        .tab-inactive {
+            background-color: white;
+            color: #558255;
+            border-color: #cbd9cb;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Chosen Palette: Warm Neutrals & Sage Green (kopi & sage) -->
+
+    <!-- Application Structure Plan: The SPA uses a guided, step-by-step layout focusing on readability and engagement. It starts with a friendly hero section introducing the topic. Section 1 tackles 'Mujmal' using an interactive toggle card to visually demonstrate ambiguity turning into clarity. Section 2 uses a dashboard-style tabbed interface to explore the four types of 'Bayan'. This tabbed structure prevents cognitive overload, allowing users to focus on one explanation type at a time while easily navigating between them. The layout is optimized for mobile responsiveness and uses high-contrast, calming colors to support learning. -->
+
+    <!-- Visualization & Content Choices: 
+    1. Mujmal Concept -> Goal: Inform/Change -> Method: Interactive toggle card -> Interaction: User clicks to 'reveal' the hidden meanings of 'Quru' -> Justification: Directly simulates the process of clarifying ambiguity. HTML/CSS/Vanilla JS used. 
+    2. Bayan (Ucapan) -> Goal: Inform/Compare -> Method: Donut Chart -> Interaction: Hover tooltips -> Justification: Visually breaks down the 3+7=10 days concept from the text making it instantly understandable. Chart.js used.
+    3. Bayan Tabs -> Goal: Organize -> Method: Tab navigation -> Interaction: Click to switch views -> Justification: Organizes the 4 categories neatly without a massive wall of text. HTML/CSS/Vanilla JS used.
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <main class="max-w-5xl mx-auto px-4 py-12 md:px-8">
+        
+        <header class="text-center mb-16 fade-in">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-kopi-800 mb-4 tracking-tight">Yuk, Pahami Konsep <span class="text-sage-600">Mujmal</span> dan <span class="text-sage-600">Bayan!</span></h1>
+            <p class="text-lg md:text-xl text-kopi-700 max-w-2xl mx-auto leading-relaxed">
+                Pernah bingung baca teks agama yang maknanya masih abu-abu? Mari kita kupas tuntas cara memahaminya lewat dua konsep super penting dalam Ushul Fiqh ini dengan santai dan gampang dimengerti!
+            </p>
+        </header>
+
+        <section id="section-mujmal" class="mb-20 fade-in">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-kopi-100">
+                <div class="p-8 md:p-12 bg-kopi-50 border-b border-kopi-100">
+                    <h2 class="text-3xl font-bold text-kopi-800 mb-4 flex items-center gap-3">
+                        <span class="text-4xl">🌫️</span> 1. Apa itu Mujmal?
+                    </h2>
+                    <p class="text-lg text-kopi-700 leading-relaxed">
+                        Di bagian ini, kita akan kenalan sama si <strong>Mujmal</strong>. Singkatnya, Mujmal itu ibaratnya sesuatu yang masih butuh penjelasan lebih lanjut, soalnya maknanya belum spesifik atau masih abu-abu. Coba deh eksplorasi contoh kasus di bawah ini buat tahu gimana bentuk "abu-abu" itu di dunia nyata.
+                    </p>
+                </div>
+
+                <div class="p-8 md:p-12 flex flex-col md:flex-row gap-8 items-center">
+                    <div class="w-full md:w-1/2">
+                        <div class="bg-sage-50 rounded-2xl p-6 border-2 border-sage-200 relative">
+                            <span class="absolute -top-4 left-6 bg-sage-500 text-white px-4 py-1 rounded-full text-sm font-bold shadow-md">Contoh Kasus</span>
+                            <p class="text-kopi-800 mb-4 mt-2">Coba perhatikan kata <strong>قروء (quru')</strong> di Al-Qur'an surat Al-Baqarah ayat 228 ini:</p>
+                            
+                            <blockquote class="text-center my-6">
+                                <p class="font-arabic text-4xl leading-relaxed text-kopi-900 mb-4 dir-rtl">
+                                    وَالْمُطَلَّقَاتُ يَتَرَبَّصْنَ بِأَنفُسِهِنَّ ثَلاثَةَ قُروء
+                                </p>
+                                <p class="italic text-kopi-600">
+                                    "Wanita-wanita yang ditalak hendaklah menahan diri (menunggu) tiga kali quru'."
+                                </p>
+                            </blockquote>
+                            
+                            <button id="btn-reveal-mujmal" class="w-full bg-sage-600 hover:bg-sage-700 text-white font-bold py-3 px-6 rounded-xl transition duration-300 transform hover:scale-[1.02] shadow-lg flex justify-center items-center gap-2">
+                                <span>Buka Makna Quru'</span> 🔍
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full md:w-1/2" id="mujmal-result-container">
+                        <div id="mujmal-hidden-state" class="h-full flex flex-col items-center justify-center p-8 text-center text-kopi-400 border-2 border-dashed border-kopi-200 rounded-2xl">
+                            <span class="text-6xl mb-4">❓</span>
+                            <p class="font-semibold text-xl">Makna masih tersembunyi...</p>
+                            <p class="text-sm">Klik tombol di sebelah kiri untuk melihat penjelasannya.</p>
+                        </div>
+                        
+                        <div id="mujmal-revealed-state" class="hidden h-full flex flex-col justify-center bg-white rounded-2xl p-6 border-2 border-sage-300 shadow-inner">
+                            <h3 class="text-2xl font-bold text-sage-700 mb-4">Aha! Punya Makna Ganda 💡</h3>
+                            <p class="text-kopi-700 mb-6 text-lg">
+                                Sebenarnya kata <strong>قروء</strong> ini punya makna ganda, lho. Inilah yang bikin dia disebut Mujmal. Maknanya bisa berarti:
+                            </p>
+                            <div class="flex gap-4">
+                                <div class="flex-1 bg-red-50 p-4 rounded-xl border border-red-100 text-center">
+                                    <span class="text-4xl block mb-2">🩸</span>
+                                    <span class="font-bold text-red-700">Masa Haidh</span>
+                                </div>
+                                <div class="flex-1 bg-blue-50 p-4 rounded-xl border border-blue-100 text-center">
+                                    <span class="text-4xl block mb-2">✨</span>
+                                    <span class="font-bold text-blue-700">Masa Suci</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-bayan" class="mb-12 fade-in">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-kopi-100">
+                <div class="p-8 md:p-12 bg-sage-50 border-b border-sage-200">
+                    <h2 class="text-3xl font-bold text-sage-800 mb-4 flex items-center gap-3">
+                        <span class="text-4xl">☀️</span> 2. Mengungkap Bayan
+                    </h2>
+                    <p class="text-lg text-sage-700 leading-relaxed">
+                        Nah, kalau tadi masih abu-abu, sekarang kita masuk ke <strong>Bayan</strong>. Bayan adalah proses menjelaskan hal yang tadinya sulit dipahami (si Mujmal tadi) biar jadi jauh lebih jelas! Di bawah ini ada 4 macam Bayan. Klik masing-masing tab untuk mempelajari cara Nabi menjelaskannya.
+                    </p>
+                </div>
+
+                <div class="p-4 md:p-8">
+                    <div class="flex flex-wrap gap-2 mb-8 justify-center border-b-2 border-sage-100 pb-4">
+                        <button onclick="switchTab('qawl')" id="tab-qawl" class="tab-btn tab-active px-6 py-3 rounded-full font-bold text-sm md:text-base transition duration-300 border-2">
+                            💬 Ucapan (Qawl)
+                        </button>
+                        <button onclick="switchTab('fiil')" id="tab-fiil" class="tab-btn tab-inactive px-6 py-3 rounded-full font-bold text-sm md:text-base transition duration-300 border-2">
+                            🤲 Pekerjaan (Fi'il)
+                        </button>
+                        <button onclick="switchTab('kitabah')" id="tab-kitabah" class="tab-btn tab-inactive px-6 py-3 rounded-full font-bold text-sm md:text-base transition duration-300 border-2">
+                            📖 Tulisan (Kitabah)
+                        </button>
+                        <button onclick="switchTab('isyarat')" id="tab-isyarat" class="tab-btn tab-inactive px-6 py-3 rounded-full font-bold text-sm md:text-base transition duration-300 border-2">
+                            ✋ Isyarat
+                        </button>
+                    </div>
+
+                    <div id="content-qawl" class="tab-content block fade-in">
+                        <div class="flex flex-col lg:flex-row gap-8 items-center bg-kopi-50 p-6 md:p-8 rounded-2xl">
+                            <div class="w-full lg:w-1/2">
+                                <h3 class="text-2xl font-bold text-kopi-800 mb-4">Penjelasan Langsung lewat Ucapan</h3>
+                                <p class="text-kopi-700 text-lg mb-6 leading-relaxed">
+                                    Ini adalah penjelasan yang pakai tutur kata langsung. Contohnya waktu ngebahas soal aturan puasa buat orang yang lagi haji Tamattu' di surat Al-Baqarah ayat 196. Ayat tersebut langsung merincikan angkanya biar jelas.
+                                </p>
+                                <div class="bg-white p-5 rounded-xl border border-kopi-200 shadow-sm">
+                                    <p class="font-arabic text-2xl text-right text-kopi-900 mb-3 dir-rtl">
+                                        ... فَصِيَامُ ثَلَاثَةِ أَيَّامٍ فِي الْحَجِّ وَسَبْعَةٍ إِذَا رَجَعْتُمْ تِلْكَ عَشَرَةٌ كَامِلَةٌ .
+                                    </p>
+                                    <p class="text-sm italic text-kopi-600">
+                                        "Maka wajib berpuasa tiga hari dalam masa haji dan tujuh hari (lagi) apabila kamu telah pulang kembali. Itulah sepuluh (hari) yang sempurna...."
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="w-full lg:w-1/2">
+                                <div class="bg-white p-6 rounded-2xl shadow-sm border border-kopi-100 flex flex-col items-center">
+                                    <h4 class="font-bold text-kopi-700 mb-2 text-center">Rincian Puasa Haji Tamattu'</h4>
+                                    <div class="chart-container">
+                                        <canvas id="puasaChart"></canvas>
+                                    </div>
+                                    <div class="mt-4 text-center text-2xl font-extrabold text-sage-600 bg-sage-50 px-6 py-2 rounded-full">
+                                        Total = 10 Hari
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="content-fiil" class="tab-content hidden fade-in">
+                        <div class="bg-sage-50 p-6 md:p-8 rounded-2xl text-center">
+                            <div class="text-6xl mb-6">🕋</div>
+                            <h3 class="text-2xl font-bold text-kopi-800 mb-4">Penjelasan lewat Tindakan Praktis</h3>
+                            <p class="text-kopi-700 text-lg mb-8 max-w-3xl mx-auto leading-relaxed">
+                                Kalau yang ini, penjelasannya lewat tindakan atau perbuatan secara langsung (<em>learning by doing</em>!). Persis seperti yang dilakuin Nabi Muhammad Saw. waktu ngasih contoh tata cara praktik sholat dan ibadah lainnya, biar gampang ditiru sama para sahabat tanpa kebingungan.
+                            </p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                                <div class="bg-white p-6 rounded-xl shadow-sm border border-sage-200 hover:-translate-y-1 transition duration-300">
+                                    <span class="text-4xl block mb-4">🧍</span>
+                                    <h4 class="font-bold text-sage-700">1. Dicontohkan Langsung</h4>
+                                    <p class="text-sm text-kopi-600 mt-2">Nabi memperagakan gerakan secara berurutan dan presisi.</p>
+                                </div>
+                                <div class="bg-white p-6 rounded-xl shadow-sm border border-sage-200 hover:-translate-y-1 transition duration-300">
+                                    <span class="text-4xl block mb-4">👀</span>
+                                    <h4 class="font-bold text-sage-700">2. Disaksikan Sahabat</h4>
+                                    <p class="text-sm text-kopi-600 mt-2">Para sahabat melihat dan memperhatikan dengan seksama.</p>
+                                </div>
+                                <div class="bg-white p-6 rounded-xl shadow-sm border border-sage-200 hover:-translate-y-1 transition duration-300">
+                                    <span class="text-4xl block mb-4">✅</span>
+                                    <h4 class="font-bold text-sage-700">3. Dipraktikkan Bersama</h4>
+                                    <p class="text-sm text-kopi-600 mt-2">Mencegah salah tafsir karena ada standar gerakan yang nyata.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="content-kitabah" class="tab-content hidden fade-in">
+                        <div class="bg-kopi-50 p-6 md:p-8 rounded-2xl flex flex-col md:flex-row gap-8 items-center">
+                            <div class="w-full md:w-1/3 flex justify-center">
+                                <div class="bg-white p-8 rounded-full shadow-lg border-4 border-kopi-200 w-48 h-48 flex items-center justify-center">
+                                    <span class="text-7xl">📜</span>
+                                </div>
+                            </div>
+                            <div class="w-full md:w-2/3">
+                                <h3 class="text-2xl font-bold text-kopi-800 mb-4">Penjelasan Abadi lewat Tulisan</h3>
+                                <p class="text-kopi-700 text-lg mb-6 leading-relaxed">
+                                    Ini penjelasan yang diabadikan lewat tulisan. Misalnya nih, penjelasan soal panduan detail kadar zakat dan diyat (denda) anggota tubuh yang ditulis Nabi dalam sebuah kitab terkenal. Dengan ditulis, aturannya jadi paten dan jelas!
+                                </p>
+                                
+                                <div class="bg-kopi-800 text-kopi-50 p-6 rounded-xl shadow-md border-l-8 border-gold-400 relative overflow-hidden">
+                                    <div class="absolute -right-4 -bottom-4 opacity-10 text-9xl">📖</div>
+                                    <p class="font-arabic text-3xl text-right mb-4 dir-rtl text-gold">
+                                        فَإِنَّهُ بَيْنَهُمَا بِكُتُبِهِ الْمَشْهُورَةِ
+                                    </p>
+                                    <p class="text-kopi-200 font-medium text-lg border-t border-kopi-600 pt-4">
+                                        "Maka sesungguhnya Nabi Saw telah menjelaskan tentang kadar zakat dan diyat anggota tubuh dengan kitabnya yang masyhur."
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="content-isyarat" class="tab-content hidden fade-in">
+                        <div class="bg-sage-50 p-6 md:p-8 rounded-2xl">
+                            <h3 class="text-2xl font-bold text-kopi-800 mb-4 text-center">Penjelasan Visual lewat Gestur Tubuh</h3>
+                            <p class="text-kopi-700 text-lg mb-8 text-center max-w-3xl mx-auto leading-relaxed">
+                                Terakhir, penjelasan pakai gestur atau gerakan tubuh. Bahasa tubuh itu universal dan gampang ditangkap. Contoh yang asyik tuh waktu Rasulullah Saw ngejelasin jumlah hari dalam satu bulan Hijriyah.
+                            </p>
+
+                            <div class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-sage-200 flex flex-col items-center">
+                                <blockquote class="text-center mb-8">
+                                    <p class="font-arabic text-4xl text-kopi-900 mb-3 dir-rtl">
+                                        الشَّهْرُ هَكَذَا وَ هَكَذَا وَ هَكَذَا
+                                    </p>
+                                    <p class="text-xl font-bold text-sage-700">
+                                        "Bulan itu segini, segini, dan segini."
+                                    </p>
+                                </blockquote>
+
+                                <div class="flex flex-col md:flex-row gap-8 w-full justify-center mt-4">
+                                    
+                                    <div class="flex-1 bg-kopi-50 rounded-xl p-6 text-center border-2 border-kopi-200">
+                                        <h4 class="font-bold text-kopi-800 mb-4 text-lg">Kondisi 1: Isyarat Jari Penuh</h4>
+                                        <div class="flex justify-center gap-2 text-5xl mb-4">
+                                            <span>🖐️</span><span>🖐️</span><span>🖐️</span>
+                                        </div>
+                                        <p class="text-kopi-600 font-bold bg-white inline-block px-4 py-2 rounded-full border border-kopi-100 shadow-sm">
+                                            10 + 10 + 10 = 30 Hari
+                                        </p>
+                                    </div>
+                                    
+                                    <div class="flex items-center justify-center text-sage-400 font-bold text-xl italic">
+                                        ATAU KADANG...
+                                    </div>
+
+                                    <div class="flex-1 bg-kopi-50 rounded-xl p-6 text-center border-2 border-sage-300 relative overflow-hidden">
+                                        <div class="absolute inset-0 bg-sage-500 opacity-5"></div>
+                                        <h4 class="font-bold text-kopi-800 mb-4 text-lg relative z-10">Kondisi 2: Isyarat Jempol Ditahan</h4>
+                                        <div class="flex justify-center gap-2 text-5xl mb-4 relative z-10">
+                                            <span>🖐️</span><span>🖐️</span><span>✋</span>
+                                        </div>
+                                        <p class="text-sage-800 font-bold bg-white inline-block px-4 py-2 rounded-full border border-sage-200 shadow-sm relative z-10">
+                                            10 + 10 + 9 = 29 Hari
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="mt-8 text-center text-kopi-500 text-sm max-w-2xl bg-white p-4 rounded-lg shadow-inner">
+                                    <em>(Penjelasan: Waktu itu Nabi Saw ngasih isyarat pakai jarinya 3 kali (3x 10 jari), terus pada kondisi tertentu beliau nahan jempolnya di isyarat ketiga. Artinya, bulan Hijriyah itu bisa 30 hari, bisa juga cuma 29 hari lho!)</em>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-kopi-900 text-kopi-200 py-8 text-center">
+        <p class="opacity-80">Eksplorasi Interaktif Ushul Fiqh: Memahami Mujmal dan Bayan</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const btnReveal = document.getElementById('btn-reveal-mujmal');
+            const hiddenState = document.getElementById('mujmal-hidden-state');
+            const revealedState = document.getElementById('mujmal-revealed-state');
+
+            btnReveal.addEventListener('click', () => {
+                hiddenState.classList.add('hidden');
+                revealedState.classList.remove('hidden');
+                revealedState.classList.add('fade-in');
+                btnReveal.innerHTML = "Makna Terbuka! ✅";
+                btnReveal.classList.remove('bg-sage-600', 'hover:bg-sage-700');
+                btnReveal.classList.add('bg-kopi-600', 'cursor-default');
+                btnReveal.disabled = true;
+            });
+
+            const ctx = document.getElementById('puasaChart').getContext('2d');
+            const puasaChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Puasa di Masa Haji', 'Puasa Saat Pulang'],
+                    datasets: [{
+                        data: [3, 7],
+                        backgroundColor: [
+                            '#d0a27d', 
+                            '#558255'  
+                        ],
+                        hoverBackgroundColor: [
+                            '#b46d4a',
+                            '#406840'
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: "'Nunito', sans-serif",
+                                    size: 14,
+                                    weight: 'bold'
+                                },
+                                color: '#5c5446',
+                                padding: 20
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(92, 84, 70, 0.9)',
+                            titleFont: { family: "'Nunito', sans-serif", size: 14 },
+                            bodyFont: { family: "'Nunito', sans-serif", size: 16, weight: 'bold' },
+                            padding: 12,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed + ' Hari';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    animation: {
+                        animateScale: true,
+                        animateRotate: true
+                    }
+                }
+            });
+
+            window.switchTab = function(tabId) {
+                const tabs = ['qawl', 'fiil', 'kitabah', 'isyarat'];
+                
+                tabs.forEach(id => {
+                    document.getElementById(`content-${id}`).classList.add('hidden');
+                    const btn = document.getElementById(`tab-${id}`);
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('tab-inactive');
+                });
+
+                const activeContent = document.getElementById(`content-${tabId}`);
+                activeContent.classList.remove('hidden');
+                
+                const activeBtn = document.getElementById(`tab-${tabId}`);
+                activeBtn.classList.remove('tab-inactive');
+                activeBtn.classList.add('tab-active');
+            };
+        });
+    </script>
+</body>
+</html>
